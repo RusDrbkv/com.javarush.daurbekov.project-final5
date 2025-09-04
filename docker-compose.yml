@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: jira-postgres
+    environment:
+      POSTGRES_DB: jira
+      POSTGRES_USER: jira
+      POSTGRES_PASSWORD: JiraRush
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - jira-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: jira-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./resources/static:/usr/share/nginx/html/static:ro
+    depends_on:
+      - app
+    networks:
+      - jira-network
+
+  app:
+    build: .
+    container_name: jira-app
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_USERNAME: jira
+      DB_PASSWORD: JiraRush
+      GITHUB_CLIENT_ID: your-github-client-id
+      GITHUB_CLIENT_SECRET: your-github-client-secret
+      GOOGLE_CLIENT_ID: your-google-client-id
+      GOOGLE_CLIENT_SECRET: your-google-client-secret
+      GITLAB_CLIENT_ID: your-gitlab-client-id
+      GITLAB_CLIENT_SECRET: your-gitlab-client-secret
+      MAIL_USERNAME: jira4jr@gmail.com
+      MAIL_PASSWORD: your-mail-password
+      APP_HOST_URL: http://localhost
+      APP_TEST_MAIL: jira4jr@gmail.com
+    depends_on:
+      - postgres
+    networks:
+      - jira-network
+
+volumes:
+  postgres_data:
+
+networks:
+  jira-network:
+    driver: bridge

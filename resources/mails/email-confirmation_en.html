@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>JiraRush - Email Confirmation</title>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type"/>
+</head>
+<body>
+<p th:text="'Hello, ' + ${user.firstName} + '.'"/>
+<p>To complete your account setup and start using JiraRush, please confirm that you have entered your email address correctly.</p>
+<a th:href="${confirmationUrl}">Confirm Email</a>
+</body>
+</html>
